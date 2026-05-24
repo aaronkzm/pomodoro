@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <nav id="mode-tabs">
+        <button data-mode="focus" class="active">专注</button>
+        <button data-mode="shortBreak">短休</button>
+        <button data-mode="longBreak">长休</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="timer-container">
+        <svg class="progress-ring" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="progress-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--accent)" />
+              <stop offset="100%" stop-color="var(--accent-glow)" />
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="100" cy="100" r="88" />
+          <circle class="progress" cx="100" cy="100" r="88" />
+        </svg>
+        <div class="timer-display">
+          <span id="time-label">准备就绪</span>
+          <span id="time">25:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="start-btn"><span id="start-icon">▶</span> <span id="start-text">开始</span></button>
+        <button id="reset-btn" class="icon-btn" title="重置">↻</button>
+      </div>
+    </main>
+
+    <footer>
+      <span id="session-count">🍅 0</span>
+      <button id="settings-btn" class="icon-btn" title="设置">⚙</button>
+    </footer>
+  </div>
+
+  <div id="settings-overlay" class="overlay hidden"></div>
+  <div id="settings-panel" class="panel hidden">
+    <div class="panel-header">
+      <h2>设置</h2>
+      <button id="close-settings-btn" class="icon-btn">✕</button>
+    </div>
+    <div class="panel-body">
+      <label class="setting-row">
+        <span>专注时长</span>
+        <div class="input-group">
+          <input type="number" id="setting-focus" min="1" max="120" />
+          <span class="unit">分钟</span>
+        </div>
+      </label>
+      <label class="setting-row">
+        <span>短休时长</span>
+        <div class="input-group">
+          <input type="number" id="setting-short" min="1" max="60" />
+          <span class="unit">分钟</span>
+        </div>
+      </label>
+      <label class="setting-row">
+        <span>长休时长</span>
+        <div class="input-group">
+          <input type="number" id="setting-long" min="1" max="120" />
+          <span class="unit">分钟</span>
+        </div>
+      </label>
+      <label class="setting-row">
+        <span>长休间隔</span>
+        <div class="input-group">
+          <input type="number" id="setting-interval" min="1" max="10" />
+          <span class="unit">个番茄</span>
+        </div>
+      </label>
+      <label class="setting-row setting-toggle">
+        <span>提示音</span>
+        <input type="checkbox" id="setting-sound" checked />
+      </label>
+      <label class="setting-row setting-toggle">
+        <span>桌面通知</span>
+        <input type="checkbox" id="setting-notification" checked />
+      </label>
+    </div>
+  </div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
